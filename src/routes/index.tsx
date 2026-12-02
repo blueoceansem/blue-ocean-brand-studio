@@ -17,6 +17,13 @@ import {
 } from "lucide-react";
 
 import logo from "@/assets/blueocean-logo.png.asset.json";
+import airticlesLogo from "@/assets/logo-airticles.png.asset.json";
+import catajobLogo from "@/assets/logo-catajob.png.asset.json";
+import doxaLogo from "@/assets/logo-doxa.png.asset.json";
+import elevarLogo from "@/assets/logo-elevar-commerce.png.asset.json";
+import koncluiLogo from "@/assets/logo-konclui.png.asset.json";
+import licitanteLogo from "@/assets/logo-licitante-prime.png.asset.json";
+import timeIsMoneyLogo from "@/assets/logo-time-is-money.png.asset.json";
 import { LeadModal } from "@/components/landing/lead-modal";
 
 export const Route = createFileRoute("/")({
@@ -32,7 +39,15 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const LOGOS = ["Koncluí", "Airticles", "Licitante Prime", "Catajob", "Elevar Commerce", "Time is Money", "Doxa"];
+const LOGOS = [
+  { src: koncluiLogo.url, alt: "Koncluí" },
+  { src: airticlesLogo.url, alt: "Airticles" },
+  { src: licitanteLogo.url, alt: "Licitante Prime" },
+  { src: catajobLogo.url, alt: "Catajob" },
+  { src: elevarLogo.url, alt: "Elevar Commerce" },
+  { src: timeIsMoneyLogo.url, alt: "Time is Money" },
+  { src: doxaLogo.url, alt: "Doxa" },
+];
 
 const DORES = [
   { icon: TrendingDown, text: "Vendas novas inconstantes: mês bom, mês ruim." },
@@ -144,11 +159,15 @@ function Index(): ReactElement {
           </div>
         </div>
         <div className="relative mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-          <div className="flex w-max animate-marquee gap-16">
+          <div className="flex w-max animate-marquee items-center gap-16">
             {[...LOGOS, ...LOGOS].map((l, i) => (
-              <span key={`${l}-${String(i)}`} className="whitespace-nowrap text-2xl font-semibold text-muted-foreground/70">
-                {l}
-              </span>
+              <img
+                key={`${l.alt}-${String(i)}`}
+                src={l.src}
+                alt={l.alt}
+                loading="lazy"
+                className="h-10 w-auto shrink-0 opacity-75 sm:h-12"
+              />
             ))}
           </div>
         </div>
