@@ -52,3 +52,6 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Project rules
+- Lead form submissions are inserted from the browser into `lead_submissions` (anon insert-only RLS, no read access) — keeps leads stored without exposing them.
