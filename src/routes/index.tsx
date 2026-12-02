@@ -106,7 +106,7 @@ function Index(): ReactElement {
         <div className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full border border-primary/10 animate-spin-slow" />
         <div className="pointer-events-none absolute -right-20 -top-20 size-[26rem] rounded-full border border-dashed border-primary/15 animate-spin-slow" />
         <header className="mx-auto flex max-w-6xl justify-center">
-          <img src={logo.url} alt="Blue Ocean" width={85} height={45} className="h-12 w-auto animate-float" />
+          <img src={logo.url} alt="Blue Ocean" width={85} height={45} className="h-12 w-auto" />
         </header>
         <div className="mx-auto mt-16 max-w-4xl text-center animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
@@ -159,10 +159,10 @@ function Index(): ReactElement {
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold sm:text-5xl">O que trava</h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {DORES.map(({ icon: Icon, text }, i) => (
+            {DORES.map(({ icon: Icon, text }) => (
               <div key={text} className="card-glass rounded-3xl p-6">
                 <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-destructive/15">
-                  <Icon className="size-6 text-destructive animate-float" style={{ animationDelay: `${String(i * 0.4)}s` }} />
+                  <Icon className="size-6 text-destructive" />
                 </div>
                 <p className="text-lg">{text}</p>
               </div>
@@ -184,7 +184,7 @@ function Index(): ReactElement {
               <div key={title} className="card-glass group relative rounded-3xl p-8 transition-transform hover:-translate-y-2">
                 <span className="absolute right-6 top-6 text-5xl font-extrabold text-primary/15">{i + 1}</span>
                 <div className="animate-pulse-ring mb-6 flex size-14 items-center justify-center rounded-2xl bg-primary/15">
-                  <Icon className="size-7 text-primary animate-float" style={{ animationDelay: `${String(i * 0.5)}s` }} />
+                  <Icon className="size-7 text-primary" />
                 </div>
                 <h3 className="text-xl font-bold">
                   {i + 1}. {title}
@@ -203,16 +203,13 @@ function Index(): ReactElement {
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold sm:text-5xl">Resultados</h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CASES.map((c, i) => (
+            {CASES.map((c) => (
               <div
                 key={c.name}
                 className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-br from-accent/40 to-card p-6"
               >
-                <TrendingUp
-                  className="absolute -right-3 -top-3 size-20 text-primary/10 animate-float"
-                  style={{ animationDelay: `${String(i * 0.3)}s` }}
-                />
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary">{c.name}</p>
+                <TrendingUp className="absolute right-3 top-3 size-16 text-primary/10" />
+                <p className="mr-16 text-sm font-semibold uppercase tracking-wider text-primary">{c.name}</p>
                 <p className="mt-4 text-3xl font-extrabold">{c.value}</p>
                 {c.desc !== "" && <p className="mt-2 text-muted-foreground">{c.desc}</p>}
               </div>
@@ -275,7 +272,7 @@ function Index(): ReactElement {
       {/* Fechamento */}
       <section className="relative px-4 pb-24 pt-12">
         <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-primary/20 bg-linear-to-br from-accent/60 via-card to-background p-10 text-center sm:p-16">
-          <Rocket className="mx-auto size-12 text-primary animate-float" />
+          <Rocket className="mx-auto size-12 text-primary" />
           <h2 className="mt-6 text-3xl font-bold sm:text-5xl">
             O próximo software que a gente escala pode ser o seu.
           </h2>
