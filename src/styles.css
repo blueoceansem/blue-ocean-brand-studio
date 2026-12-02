@@ -111,6 +111,38 @@
   --sidebar-ring: oklch(0.87 0.16 180);
   --glow-blue: oklch(0.42 0.24 265);
   --glow-cyan: oklch(0.87 0.16 180);
+  --glow-cyan-2: oklch(0.8 0.13 200);
+}
+
+/*
+ * Light surface for the lower part of the landing page (form, FAQ, closing and
+ * footer): white background, navy text and #003cff as the brand color. Every
+ * token the utilities and components read is redefined here, so the same
+ * classes flip together with the surface.
+ */
+.on-light {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2279 0.0708 263.38);
+  --card: oklch(0.9804 0.0093 279.69);
+  --card-foreground: oklch(0.2279 0.0708 263.38);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2279 0.0708 263.38);
+  --primary: oklch(0.4958 0.2838 263.94);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.015 265);
+  --secondary-foreground: oklch(0.2279 0.0708 263.38);
+  --muted: oklch(0.96 0.012 268);
+  --muted-foreground: oklch(0.5022 0.0343 264.2);
+  --accent: oklch(0.93 0.045 265);
+  --accent-foreground: oklch(0.2279 0.0708 263.38);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.05 265 / 14%);
+  --input: oklch(0.25 0.05 265 / 20%);
+  --ring: oklch(0.4958 0.2838 263.94);
+  --glow-blue: oklch(0.4958 0.2838 263.94);
+  --glow-cyan: oklch(0.4958 0.2838 263.94);
+  --glow-cyan-2: oklch(0.6261 0.2004 265.63);
 }
 
 @layer base {
@@ -136,7 +168,7 @@
     var(--background);
 }
 @utility text-gradient-cyan {
-  background: linear-gradient(90deg, var(--glow-cyan), oklch(0.8 0.13 200));
+  background: linear-gradient(90deg, var(--glow-cyan), var(--glow-cyan-2));
   background-clip: text;
   color: transparent;
 }

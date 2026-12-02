@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import logo from "@/assets/blueocean-logo.png.asset.json";
+import mockup from "@/assets/hero-sislav-mockup.png.asset.json";
 import airticlesLogo from "@/assets/logo-airticles.png.asset.json";
 import catajobLogo from "@/assets/logo-catajob.png.asset.json";
 import doxaLogo from "@/assets/logo-doxa.png.asset.json";
@@ -25,6 +26,7 @@ import koncluiLogo from "@/assets/logo-konclui.png.asset.json";
 import licitanteLogo from "@/assets/logo-licitante-prime.png.asset.json";
 import timeIsMoneyLogo from "@/assets/logo-time-is-money.png.asset.json";
 import { LeadModal } from "@/components/landing/lead-modal";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -73,11 +75,19 @@ const PASSOS = [
   },
 ];
 
-const CASES = [
-  { name: "Koncluí", value: "R$ 202 mil", desc: "de MRR em vendas vindas do tráfego" },
-  { name: "Time is Money", value: "R$ 1,4 milhão", desc: "de MRR" },
-  { name: "Licitante Prime", value: "ROAS 5x", desc: "" },
-  { name: "Doxa (nosso software)", value: "+R$1MM", desc: "Já faturamos mais de R$1MM em 7 meses" },
+type Case = { name: string; logo: string; note?: string; value: string; desc: string };
+
+const CASES: Array<Case> = [
+  { name: "Koncluí", logo: koncluiLogo.url, value: "R$ 202 mil", desc: "de MRR em vendas vindas do tráfego" },
+  { name: "Time is Money", logo: timeIsMoneyLogo.url, value: "R$ 1,4 milhão", desc: "de MRR" },
+  { name: "Licitante Prime", logo: licitanteLogo.url, value: "ROAS 5x", desc: "" },
+  {
+    name: "Doxa",
+    logo: doxaLogo.url,
+    note: "(nosso software)",
+    value: "+R$1MM",
+    desc: "Já faturamos mais de R$1MM em 7 meses",
+  },
 ];
 
 const FAQ = [
@@ -91,9 +101,17 @@ const FAQ = [
   },
 ];
 
-function CTA({ onClick, children }: { onClick: () => void; children?: ReactNode }): ReactElement {
+function CTA({
+  onClick,
+  children,
+  className,
+}: {
+  onClick: () => void;
+  children?: ReactNode;
+  className?: string;
+}): ReactElement {
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={cn("flex flex-col items-center gap-3", className)}>
       <button
         type="button"
         onClick={onClick}
@@ -123,25 +141,34 @@ function Index(): ReactElement {
         <header className="mx-auto flex max-w-6xl justify-center">
           <img src={logo.url} alt="Blue Ocean" width={85} height={45} className="h-12 w-auto" />
         </header>
-        <div className="mx-auto mt-16 max-w-4xl text-center animate-fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-            <BadgeCheck className="size-4 animate-wiggle" />
-            Para donos de softwares que já faturam
-          </span>
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-            Em 2027, saia de <span className="text-gradient-cyan">R$10mil de MRR</span> para mais de{" "}
-            <span className="text-gradient-cyan">R$500mil</span> assim como a Sislav
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Mídia paga e processo comercial para escalar o MRR com CAC controlado.
-          </p>
-          <div className="mt-10">
-            <CTA onClick={openForm}>
-              <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="size-4 text-primary animate-wiggle" />
-                Você recebe uma ligação do nosso time em até 5 minutos.
-              </p>
-            </CTA>
+        <div className="mx-auto mt-16 grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+          <div className="animate-fade-up text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+              <BadgeCheck className="size-4 animate-wiggle" />
+              Para donos de softwares que já faturam
+            </span>
+            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+              Em 2027, saia de <span className="text-gradient-cyan">R$10mil de MRR</span> para mais de{" "}
+              <span className="text-gradient-cyan">R$500mil</span> assim como a Sislav
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl lg:mx-0">
+              Mídia paga e processo comercial para escalar o MRR com CAC controlado.
+            </p>
+            <div className="mt-10">
+              <CTA className="lg:items-start" onClick={openForm}>
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Phone className="size-4 text-primary animate-wiggle" />
+                  Você recebe uma ligação do nosso time em até 5 minutos.
+                </p>
+              </CTA>
+            </div>
+          </div>
+          <div className="animate-fade-up">
+            <img
+              src={mockup.url}
+              alt="Telas e peças de marketing da Sislav"
+              className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
+            />
           </div>
         </div>
       </section>
@@ -228,7 +255,12 @@ function Index(): ReactElement {
                 className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-br from-accent/40 to-card p-6"
               >
                 <TrendingUp className="absolute right-3 top-3 size-16 text-primary/10" />
-                <p className="mr-16 text-sm font-semibold uppercase tracking-wider text-primary">{c.name}</p>
+                <div className="mr-16 flex h-8 items-center gap-2">
+                  <img src={c.logo} alt={c.name} className="h-7 w-auto" />
+                  {c.note !== undefined && (
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">{c.note}</span>
+                  )}
+                </div>
                 <p className="mt-4 text-3xl font-extrabold">{c.value}</p>
                 {c.desc !== "" && <p className="mt-2 text-muted-foreground">{c.desc}</p>}
               </div>
@@ -249,61 +281,70 @@ function Index(): ReactElement {
         </div>
       </section>
 
-      {/* Formulário */}
-      <section className="px-4 py-10 text-center">
-        <h2 className="mx-auto max-w-3xl text-3xl font-bold sm:text-4xl">
-          Preencha o formulário para falar com um consultor nosso
-        </h2>
-        <p className="mt-3 text-muted-foreground">Em até 5 minutos entramos em contato.</p>
-        <div className="mt-8">
-          <CTA onClick={openForm} />
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-4 py-14">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
-          <div className="mt-10 space-y-4">
-            {FAQ.map((f, i) => {
-              const isOpen = faqOpen === i;
-              return (
-                <div key={f.q} className="card-glass rounded-2xl">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => {
-                      setFaqOpen(isOpen ? null : i);
-                    }}
-                    className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-6 text-left text-lg font-semibold"
-                  >
-                    <span className="min-w-0">{f.q}</span>
-                    <ChevronDown className={`size-5 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && <p className="px-6 pb-6 text-muted-foreground">{f.a}</p>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Fechamento */}
-      <section className="relative px-4 pb-16 pt-6">
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-primary/20 bg-linear-to-br from-accent/60 via-card to-background p-10 text-center sm:p-16">
-          <Rocket className="mx-auto size-12 text-primary" />
-          <h2 className="mt-6 text-3xl font-bold sm:text-5xl">
-            O próximo software que a gente escala pode ser o seu.
+      {/* Daqui para baixo: superfície clara com azul #003cff */}
+      <div className="on-light bg-background text-foreground">
+        {/* Formulário */}
+        <section className="px-4 py-10 text-center">
+          <h2 className="mx-auto max-w-3xl text-3xl font-bold sm:text-4xl">
+            Preencha o formulário para falar com um consultor nosso
           </h2>
-          <div className="mt-10">
+          <p className="mt-3 text-muted-foreground">Em até 5 minutos entramos em contato.</p>
+          <div className="mt-8">
             <CTA onClick={openForm} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="border-t border-border py-8 text-center">
-        <img src={logo.url} alt="Blue Ocean" width={85} height={45} className="mx-auto h-8 w-auto opacity-80" />
-      </footer>
+        {/* FAQ */}
+        <section className="px-4 py-14">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
+            <div className="mt-10 space-y-4">
+              {FAQ.map((f, i) => {
+                const isOpen = faqOpen === i;
+                return (
+                  <div key={f.q} className="card-glass rounded-2xl">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => {
+                        setFaqOpen(isOpen ? null : i);
+                      }}
+                      className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-6 text-left text-lg font-semibold"
+                    >
+                      <span className="min-w-0">{f.q}</span>
+                      <ChevronDown className={`size-5 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && <p className="px-6 pb-6 text-muted-foreground">{f.a}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Fechamento */}
+        <section className="relative px-4 pb-16 pt-6">
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-primary/20 bg-linear-to-br from-accent/60 via-card to-background p-10 text-center sm:p-16">
+            <Rocket className="mx-auto size-12 text-primary" />
+            <h2 className="mt-6 text-3xl font-bold sm:text-5xl">
+              O próximo software que a gente escala pode ser o seu.
+            </h2>
+            <div className="mt-10">
+              <CTA onClick={openForm} />
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-border py-8 text-center">
+          <img
+            src={logo.url}
+            alt="Blue Ocean"
+            width={85}
+            height={45}
+            className="mx-auto h-8 w-auto opacity-70 brightness-0"
+          />
+        </footer>
+      </div>
 
       <LeadModal
         open={open}
