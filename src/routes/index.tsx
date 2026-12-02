@@ -115,10 +115,12 @@ function CTA({
       <button
         type="button"
         onClick={onClick}
-        className="btn-glow group inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-lg font-semibold text-primary-foreground transition-transform hover:scale-105"
+        className="btn-glow group inline-flex items-center gap-4 rounded-full bg-primary py-3 pl-8 pr-3 text-lg font-semibold text-primary-foreground transition-transform hover:scale-105"
       >
         Falar com consultor
-        <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary-foreground/35 bg-primary-foreground/10">
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
       </button>
       {children}
     </div>
@@ -135,27 +137,27 @@ function Index(): ReactElement {
   return (
     <div className="bg-ocean min-h-screen overflow-x-hidden text-foreground">
       {/* Topo */}
-      <section className="relative px-4 pb-14 pt-10">
+      <section className="relative px-4 pb-12 pt-6">
         <div className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full border border-primary/10 animate-spin-slow" />
         <div className="pointer-events-none absolute -right-20 -top-20 size-[26rem] rounded-full border border-dashed border-primary/15 animate-spin-slow" />
         <header className="mx-auto flex max-w-6xl justify-center">
           <img src={logo.url} alt="Blue Ocean" width={85} height={45} className="h-12 w-auto" />
         </header>
-        <div className="mx-auto mt-16 grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-          <div className="animate-fade-up text-center lg:text-left">
+        <div className="mx-auto mt-8 grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+          <div className="animate-fade-up text-center md:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
               <BadgeCheck className="size-4 animate-wiggle" />
               Para donos de softwares que já faturam
             </span>
-            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Em 2027, saia de <span className="text-gradient-cyan">R$10mil de MRR</span> para mais de{" "}
               <span className="text-gradient-cyan">R$500mil</span> assim como a Sislav
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl lg:mx-0">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl md:mx-0">
               Mídia paga e processo comercial para escalar o MRR com CAC controlado.
             </p>
-            <div className="mt-10">
-              <CTA className="lg:items-start" onClick={openForm}>
+            <div className="mt-8">
+              <CTA className="md:items-start" onClick={openForm}>
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="size-4 text-primary animate-wiggle" />
                   Você recebe uma ligação do nosso time em até 5 minutos.
@@ -163,12 +165,28 @@ function Index(): ReactElement {
               </CTA>
             </div>
           </div>
-          <div className="animate-fade-up">
-            <img
-              src={mockup.url}
-              alt="Telas e peças de marketing da Sislav"
-              className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
-            />
+          <div className="animate-fade-up relative mx-auto w-full max-w-sm sm:max-w-md md:max-w-none">
+            <div className="card-glass absolute -left-4 -top-8 hidden w-36 -rotate-6 rounded-2xl p-4 shadow-elegant md:block lg:-left-6 lg:w-40">
+              <div className="space-y-2">
+                <span className="block h-3 w-4/5 rounded-full bg-primary/45 blur-[2px]" />
+                <span className="block h-3 w-3/5 rounded-full bg-accent/60 blur-[2px]" />
+                <span className="block h-3 w-2/3 rounded-full bg-glow-blue/50 blur-[2px]" />
+              </div>
+            </div>
+            <div className="card-glass relative rounded-[2rem] p-3 shadow-elegant sm:p-4">
+              <img
+                src={mockup.url}
+                alt="Telas e peças de marketing da Sislav"
+                className="mx-auto max-h-[26rem] w-full object-contain md:max-h-[30rem] lg:max-h-[34rem]"
+              />
+            </div>
+            <div className="card-glass absolute -bottom-6 -right-2 hidden w-36 rotate-6 rounded-2xl p-4 shadow-elegant md:block lg:-bottom-8 lg:-right-4 lg:w-44">
+              <div className="space-y-2">
+                <span className="block h-3 w-3/5 rounded-full bg-primary/45 blur-[2px]" />
+                <span className="block h-3 w-4/5 rounded-full bg-accent/60 blur-[2px]" />
+                <span className="block h-3 w-1/2 rounded-full bg-glow-blue/50 blur-[2px]" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
