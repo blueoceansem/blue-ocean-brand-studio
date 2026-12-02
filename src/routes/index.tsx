@@ -102,7 +102,7 @@ function Index(): ReactElement {
   return (
     <div className="bg-ocean min-h-screen overflow-x-hidden text-foreground">
       {/* Topo */}
-      <section className="relative px-4 pb-20 pt-10">
+      <section className="relative px-4 pb-14 pt-10">
         <div className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full border border-primary/10 animate-spin-slow" />
         <div className="pointer-events-none absolute -right-20 -top-20 size-[26rem] rounded-full border border-dashed border-primary/15 animate-spin-slow" />
         <header className="mx-auto flex max-w-6xl justify-center">
@@ -132,7 +132,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Barra de prova */}
-      <section className="border-y border-border bg-background/40 py-12">
+      <section className="border-y border-border bg-background/40 py-10">
         <div className="mx-auto grid max-w-4xl gap-8 px-4 text-center sm:grid-cols-2">
           <div>
             <p className="text-gradient-cyan text-5xl font-extrabold sm:text-6xl">+1.000</p>
@@ -155,7 +155,7 @@ function Index(): ReactElement {
       </section>
 
       {/* O que trava */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-14">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold sm:text-5xl">O que trava</h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -176,7 +176,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Como funciona */}
-      <section className="relative px-4 py-24">
+      <section className="relative px-4 py-14">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold sm:text-5xl">Como funciona</h2>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -199,7 +199,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Resultados */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-14">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold sm:text-5xl">Resultados</h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,7 +219,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Pra quem é */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-14">
         <div className="card-glass mx-auto max-w-4xl rounded-[2rem] p-10 text-center sm:p-14">
           <Waves className="mx-auto size-12 text-primary animate-wiggle" />
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Pra quem é</h2>
@@ -231,7 +231,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Formulário */}
-      <section className="px-4 py-16 text-center">
+      <section className="px-4 py-10 text-center">
         <h2 className="mx-auto max-w-3xl text-3xl font-bold sm:text-4xl">
           Preencha o formulário para falar com um consultor nosso
         </h2>
@@ -242,7 +242,7 @@ function Index(): ReactElement {
       </section>
 
       {/* FAQ */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-14">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
           <div className="mt-10 space-y-4">
@@ -270,7 +270,7 @@ function Index(): ReactElement {
       </section>
 
       {/* Fechamento */}
-      <section className="relative px-4 pb-24 pt-12">
+      <section className="relative px-4 pb-16 pt-6">
         <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-primary/20 bg-linear-to-br from-accent/60 via-card to-background p-10 text-center sm:p-16">
           <Rocket className="mx-auto size-12 text-primary" />
           <h2 className="mt-6 text-3xl font-bold sm:text-5xl">
